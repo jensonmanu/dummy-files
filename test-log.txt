@@ -1,0 +1,78 @@
+2025-11-15 15:12:01 INFO  [Init] Starting deployment pipeline for service: auth-service
+2025-11-15 15:12:01 INFO  [Init] Pipeline ID: dpl-7843, Commit: a712fe9
+2025-11-15 15:12:01 INFO  [SCM] Fetching code from GitLab repository...
+2025-11-15 15:12:02 INFO  [SCM] Checking out branch: main
+2025-11-15 15:12:02 INFO  [SCM] Latest commit message: "Fix token refresh issue"
+2025-11-15 15:12:03 INFO  [Build] Starting build using Maven 3.9.6
+2025-11-15 15:12:03 INFO  [Build] Running mvn clean package...
+2025-11-15 15:12:04 INFO  [Build] Downloading dependencies...
+2025-11-15 15:12:10 INFO  [Build] Compiling source files...
+2025-11-15 15:12:14 WARN  [Build] Deprecated API usage detected in TokenManager.java
+2025-11-15 15:12:20 INFO  [Build] Build successful. Artifact: auth-service-2.4.8.jar
+2025-11-15 15:12:20 INFO  [Test] Running unit tests...
+2025-11-15 15:12:25 INFO  [Test] Executed 147 tests, 147 passed, 0 failed
+2025-11-15 15:12:25 INFO  [Test] Running integration tests...
+2025-11-15 15:12:35 ERROR [Test] IntegrationTestRefreshToken failed: HTTP 500 from /refresh
+2025-11-15 15:12:35 WARN  [Test] Retrying failed integration test...
+2025-11-15 15:12:37 INFO  [Test] Integration test retry passed.
+2025-11-15 15:12:37 INFO  [Security] Running SAST scan...
+2025-11-15 15:12:40 INFO  [Security] No critical vulnerabilities found.
+2025-11-15 15:12:40 INFO  [Security] Running dependency check...
+2025-11-15 15:12:43 WARN  [Security] Library okhttp-3.9.1 flagged as outdated.
+2025-11-15 15:12:43 INFO  [Docker] Building Docker image...
+2025-11-15 15:12:43 INFO  [Docker] Using Dockerfile: /services/auth-service/Dockerfile
+2025-11-15 15:12:44 INFO  [Docker] Step 1/8: FROM eclipse-temurin:17-jdk
+2025-11-15 15:12:45 INFO  [Docker] Step 2/8: COPY auth-service-2.4.8.jar /app/app.jar
+2025-11-15 15:12:45 INFO  [Docker] Step 3/8: Setting JVM options
+2025-11-15 15:12:46 INFO  [Docker] Step 4/8: Installing system packages
+2025-11-15 15:12:47 INFO  [Docker] Step 5/8: Exposing port 8080
+2025-11-15 15:12:48 INFO  [Docker] Step 6/8: Creating healthcheck script
+2025-11-15 15:12:49 INFO  [Docker] Step 7/8: Adding entrypoint
+2025-11-15 15:12:50 INFO  [Docker] Step 8/8: Finalizing image
+2025-11-15 15:12:50 INFO  [Docker] Built image: registry.example.com/auth-service:2.4.8
+2025-11-15 15:12:50 INFO  [Docker] Pushing image to repository...
+2025-11-15 15:12:55 INFO  [Docker] Push complete.
+2025-11-15 15:12:55 INFO  [K8s] Starting deployment to cluster: prod-cluster
+2025-11-15 15:12:55 INFO  [K8s] Namespace: prod-auth
+2025-11-15 15:12:56 INFO  [K8s] Creating deployment manifest...
+2025-11-15 15:12:57 INFO  [K8s] Updating Deployment auth-service...
+2025-11-15 15:12:57 INFO  [K8s] Applying Kubernetes manifests...
+2025-11-15 15:12:58 INFO  [K8s] ConfigMap updated.
+2025-11-15 15:12:58 INFO  [K8s] Rolling out new pods...
+2025-11-15 15:12:58 INFO  [K8s] Rollout started: auth-service-2.4.8
+2025-11-15 15:12:59 INFO  [K8s] Scaling up new ReplicaSet...
+2025-11-15 15:13:00 INFO  [K8s] Pod auth-service-6f45d67794-gz9sw: ContainerCreating
+2025-11-15 15:13:02 INFO  [K8s] Pod auth-service-6f45d67794-gz9sw: Running
+2025-11-15 15:13:05 INFO  [K8s] Pod auth-service-6f45d67794-tk28s: ContainerCreating
+2025-11-15 15:13:08 INFO  [K8s] Pod auth-service-6f45d67794-tk28s: Running
+2025-11-15 15:13:09 INFO  [K8s] Waiting for readiness probes...
+2025-11-15 15:13:12 INFO  [K8s] Pod auth-service-6f45d67794-gz9sw: Ready
+2025-11-15 15:13:15 INFO  [K8s] Pod auth-service-6f45d67794-tk28s: Ready
+2025-11-15 15:13:16 INFO  [K8s] Scaling down old ReplicaSet...
+2025-11-15 15:13:18 INFO  [K8s] Old pods terminated.
+2025-11-15 15:13:18 INFO  [K8s] Rollout successful.
+2025-11-15 15:13:19 INFO  [Monitoring] Checking service metrics via Prometheus...
+2025-11-15 15:13:20 INFO  [Monitoring] CPU load stable.
+2025-11-15 15:13:20 INFO  [Monitoring] Memory usage normal.
+2025-11-15 15:13:21 INFO  [Monitoring] Error rate: 0.02% (acceptable)
+2025-11-15 15:13:22 INFO  [Monitoring] Latency P95: 112ms
+2025-11-15 15:13:23 WARN  [Monitoring] Spike detected: Latency at 280ms
+2025-11-15 15:13:25 INFO  [Monitoring] Latency normalized.
+2025-11-15 15:13:26 INFO  [CD] Running post-deployment smoke tests...
+2025-11-15 15:13:28 INFO  [CD] GET /api/v1/login -> 200 OK
+2025-11-15 15:13:29 INFO  [CD] GET /api/v1/refresh -> 200 OK
+2025-11-15 15:13:30 INFO  [CD] POST /api/v1/validate -> 200 OK
+2025-11-15 15:13:30 INFO  [CD] Smoke tests passed.
+2025-11-15 15:13:31 INFO  [CD] Tagging release: auth-service-v2.4.8
+2025-11-15 15:13:31 INFO  [Notifications] Sending Slack notification...
+2025-11-15 15:13:31 INFO  [Slack] Deployment succeeded: auth-service 2.4.8
+2025-11-15 15:13:32 INFO  [Audit] Recording deployment in audit logs...
+2025-11-15 15:13:32 INFO  [Audit] Deployment recorded with ID: DEP-20251115-9982
+2025-11-15 15:13:33 INFO  [Cleanup] Deleting temporary build artifacts...
+2025-11-15 15:13:33 INFO  [Cleanup] Temp directory cleared.
+2025-11-15 15:13:33 INFO  [Pipeline] Pipeline complete.
+2025-11-15 15:13:33 INFO  [Pipeline] Status: SUCCESS
+2025-11-15 15:13:33 INFO  [Metrics] Deployment time: 92 seconds
+2025-11-15 15:13:33 INFO  [Metrics] Total logs generated: 100 lines
+2025-11-15 15:13:33 INFO  [End] Closing deployment session.
+
